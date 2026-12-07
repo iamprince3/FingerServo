@@ -1,0 +1,15 @@
+.pio
+
+# Local-only files
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.log
+.venv/
+__pycache__/
+node_modules/
+.next/
+dist/
+.pio/
