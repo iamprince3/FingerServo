@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FingerServo Control</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ background:#0b1020;color:#fff;display:flex;justify-content:center;align-items:center
+}
+.app{width:min(1000px,94vw)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{margin:0;font-size:30px}
+.status{padding:9px 15px;border-radius:20px;background:#18233d;color:#7cffb2}
+.card{
+ background:#121a2d;border:1px solid #263452;border-radius:22px;
+ padding:30px;box-shadow:0 20px 60px #0006
+}
+.angle{text-align:center;font-size:80px;font-weight:700;margin:10px}
+.label{text-align:center;color:#91a0bd}
+.gauge{height:14px;background:#263452;border-radius:20px;margin:35px 0;overflow:hidden}
+.fill{height:100%;width:0%;background:#4da3ff;transition:.25s}
+.buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+button{
+ border:1px solid #344568;background:#1b2945;color:#fff;
+ padding:15px 8px;border-radius:12px;font-size:16px;cursor:pointer
+}
+button:hover{background:#29466f}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.info div{background:#0d1527;padding:18px;border-radius:14px}
+small{color:#91a0bd}
+@media(max-width:700px){.buttons{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:1fr}.angle{font-size:60px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>FingerServo Control</h1>
+<div class="status">? ESP / COM6</div>
+</header>
+
+<div class="card">
+<div class="label">CURRENT SERVO ANGLE</div>
+<div class="angle" id="angle">0°</div>
+<div class="gauge"><div class="fill" id="fill"></div></div>
+
+<div class="buttons">
+<button onclick="setAngle(0)">0°</button>
+<button onclick="setAngle(30)">30°</button>
+<button onclick="setAngle(45)">45°</button>
+<button onclick="setAngle(60)">60°</button>
+<button onclick="setAngle(90)">90°</button>
+<button onclick="setAngle(180)">180°</button>
+</div>
+
+<div class="info">
+<div><small>Connection</small><br><b>COM6</b></div>
+<div><small>Controller</small><br><b>ESP-12E</b></div>
+<div><small>Mode</small><br><b id="mode">Manual</b></div>
+</div>
+</div>
+</div>
+
+<script>
+let current=0;
+
+async function setAngle(angle){
+ current=angle;
+ document.getElementById("angle").textContent=angle+"°";
+ document.getElementById("fill").style.width=(angle/180*100)+"%";
+
+ try{
+   await fetch("/servo/"+angle,{method:"POST"});
+ }catch(e){
+   console.log("Backend unavailable:",e);
+ }
+}
+</script>
+</body>
+</html>
