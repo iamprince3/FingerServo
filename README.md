@@ -1,8 +1,14 @@
 # FingerServo
 
-![FingerServo running locally](docs/portfolio/app-screenshot.jpg)
+![FingerServo project banner](docs/portfolio/cover.svg)
 
-Captured from the project’s running web interface. No camera, serial device, or servo was connected or tested for this screenshot; COM6 is the UI’s configured label.
+**Explore a webcam-to-servo workflow with a manual web control panel.**
+
+[Captured manual panel](docs/portfolio/app-screenshot.jpg) · [Workflow diagram](docs/portfolio/workflow.svg) · [Implementation walkthrough](docs/portfolio/CASE-STUDY.md) · [Run locally](#run-locally)
+
+[![Genuine FingerServo interface evidence](docs/portfolio/app-screenshot.jpg)](docs/portfolio/app-screenshot.jpg)
+
+The genuine capture shows the UI only. No camera, serial device, or servo is connected or validated by this image.
 
 **Hand tracking & embedded control** · ESP8266 · Arduino C++ · Python · PlatformIO
 
