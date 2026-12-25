@@ -39,4 +39,12 @@ Hardware behavior and repeatability were not verified. The MediaPipe model binar
 
 ## Credits
 
-Portfolio project: Prince Kumar. Confirm contributor and third-party credits before selecting a license.
+Portfolio project: Prince Kumar.
+
+## License and repository scope
+
+Original application software is available under the [MIT License](LICENSE), subject to [licensing scope and third-party attribution](LICENSE-SCOPE.md).
+
+The firmware and experiments depend on Arduino/ESP8266, Servo, PlatformIO, Python serial interfaces and optionally MediaPipe. Vendor SDKs, the MediaPipe model and hardware tools retain their respective licenses and are not included or relicensed. Generic vendor/template documentation is excluded from blanket licensing. Use only with appropriately connected demonstration hardware; the end-to-end prototype is not independently validated.
+
+This publication preserves the original code and historical documented evidence. A separate runtime or physical-hardware test was not performed during this visibility update.
